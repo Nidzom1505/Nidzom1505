@@ -61,7 +61,7 @@
                 </svg>
             </a>
 
-            <a href="mailto:muhammadnidzomimtiyaz@email.com" class="flex justify-center group p-4 rounded-2xl hover:bg-slate-50 transition-all">
+            <a href="mailto:muhammadnidzomimtiyaz@gmail.com" class="flex justify-center group p-4 rounded-2xl hover:bg-slate-50 transition-all">
                 <svg role="img"
                     class="w-6 h-6 fill-slate-400 group-hover:fill-lime-600 transition-colors duration-300"
                     viewBox="0 0 24 24"
