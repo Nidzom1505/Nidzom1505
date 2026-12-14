@@ -1,17 +1,10 @@
 <x-layout.base-layout>
+    <x-layout.header />
 
-    <div class="relative h-screen bg-slate-50 overflow-hidden flex flex-col">
-
-        <main id="main-content" class="flex-grow snap-y snap-mandatory overflow-y-auto scroll-smooth">
-
-            <x-layout.header />
-
-            <x-main.home-section id="home" />
-            <x-main.about-section id="about" :tahun="$data['pengalaman']" :total_project="$data['total_project']" />
-            <x-main.projects-section :projects="$data['recent_projects']" />
-            <x-main.contact-section />
-        </main>
-
-    </div>
-
+    <main id="main-content" class="flex-grow">
+        <x-main.home-section />
+        <x-main.about-section :tahun="$data['pengalaman']" :total_project="$data['total_project']" />
+        <x-main.projects-section :projects="$data['recent_projects']" />
+        <x-main.contact-section />
+    </main>
 </x-layout.base-layout>

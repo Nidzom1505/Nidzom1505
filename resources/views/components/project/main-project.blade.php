@@ -1,70 +1,86 @@
 @props(['projects', 'categories'])
 
-<main id="main-content" class="flex-grow px-6 py-12 max-w-7xl mx-auto w-full">
-    <div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-            <h1 class="text-4xl font-black text-slate-900 mb-2">My Projects</h1>
-            <p class="text-slate-500">A collection of my works and experiments.</p>
+<main id="main-content" class="flex-grow max-w-6xl mx-auto w-full px-6 py-16 md:py-24">
+    {{-- Header --}}
+    <div class="pb-12 mb-12 border-b border-stone-200/80 dark:border-[#252825] space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="space-y-3">
+                <div class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-lime-700 dark:text-lime-400 font-medium">
+                    <span>Archive</span>
+                    <span class="h-px w-10 bg-lime-600/40 dark:bg-lime-400/40"></span>
+                    <span>{{ $projects->count() }} {{ Str::plural('Work', $projects->count()) }}</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-[-0.03em] text-[#141413] dark:text-[#F4F4F0]">
+                    Selected <span class="font-serif italic font-normal text-lime-700 dark:text-lime-400">Projects.</span>
+                </h1>
+                <p class="text-stone-600 dark:text-stone-400 max-w-xl">
+                    Production builds, academic systems, and technical experiments across web, backend, and data.
+                </p>
+            </div>
         </div>
 
-        <form action="{{ route('projects') }}" method="GET" class="flex flex-col items-center gap-6 w-full">
-
-            <div class="relative">
-                <input type="text" name="search" placeholder="Search projects..."
-                    value="{{ request('search') }}"
-                    class="pl-10 pr-4 py-2 bg-white border border-slate-200 rounded-full focus:ring-2 focus:ring-lime-400 outline-none transition-all w-80 shadow-sm">
-                <svg class="w-5 h-5 absolute left-3 top-2.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-3 w-full max-w-4xl">
-                <label class="group">
+        {{-- Search + Filter Bar --}}
+        <form action="{{ route('projects') }}" method="GET" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            {{-- Filter pills --}}
+            <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer">
                     <input type="radio"
                         name="filter"
                         value=""
                         class="hidden peer"
                         onchange="this.form.submit()" {{ !request('filter') ? 'checked' : '' }}>
-                    <span class="cursor-pointer px-6 py-2 rounded-full border border-slate-200 text-sm font-medium transition-all inline-block
-                peer-checked:bg-lime-400 peer-checked:border-lime-400 peer-checked:text-white 
-                hover:border-lime-300 hover:bg-slate-50 shadow-sm">
-                        All Projects
+                    <span class="inline-block px-4 py-2 rounded-lg border border-stone-200 dark:border-[#252825] bg-white dark:bg-[#151715] text-xs font-semibold text-stone-600 dark:text-stone-300 transition-colors
+                        peer-checked:bg-[#141413] peer-checked:border-[#141413] peer-checked:text-white
+                        dark:peer-checked:bg-lime-400 dark:peer-checked:border-lime-400 dark:peer-checked:text-[#141413]
+                        hover:border-stone-400 dark:hover:border-stone-500">
+                        All
                     </span>
                 </label>
 
                 @foreach($categories as $cat)
-                <label class="group">
+                <label class="cursor-pointer">
                     <input type="radio"
-                        name="filter" value="{{ $cat }}"
+                        name="filter"
+                        value="{{ $cat }}"
                         class="hidden peer"
                         onchange="this.form.submit()"
                         {{ request('filter') == $cat ? 'checked' : '' }}>
-                    <span class="cursor-pointer px-6 py-2 rounded-full border border-slate-200 text-sm font-medium transition-all inline-block
-                peer-checked:bg-lime-400 peer-checked:border-lime-400 peer-checked:text-white 
-                hover:border-lime-300 hover:bg-slate-50 shadow-sm">
+                    <span class="inline-block px-4 py-2 rounded-lg border border-stone-200 dark:border-[#252825] bg-white dark:bg-[#151715] text-xs font-semibold text-stone-600 dark:text-stone-300 transition-colors
+                        peer-checked:bg-[#141413] peer-checked:border-[#141413] peer-checked:text-white
+                        dark:peer-checked:bg-lime-400 dark:peer-checked:border-lime-400 dark:peer-checked:text-[#141413]
+                        hover:border-stone-400 dark:hover:border-stone-500">
                         {{ $cat }}
                     </span>
                 </label>
                 @endforeach
             </div>
 
+            {{-- Search input --}}
+            <div class="relative w-full lg:w-72">
+                <input type="text" name="search" placeholder="Search projects..."
+                    value="{{ request('search') }}"
+                    class="w-full pl-10 pr-4 py-2.5 text-sm bg-white dark:bg-[#151715] text-[#141413] dark:text-stone-100 placeholder:text-stone-400 border border-stone-200 dark:border-[#252825] rounded-xl focus:border-lime-600 dark:focus:border-lime-400 focus:outline-none transition-colors">
+                <svg class="w-4 h-4 absolute left-3.5 top-3 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                </svg>
+            </div>
         </form>
     </div>
 
+    {{-- Grid --}}
     @if($projects->count() > 0)
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         @foreach($projects as $project)
-        <x-item.project-item :project="$project" />
+            <x-item.project-item :project="$project" :index="$loop->iteration" />
         @endforeach
     </div>
     @else
-    <div class="text-center py-20">
-        <div class="bg-slate-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg class="w-10 h-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 9.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-        </div>
-        <h3 class="text-xl font-bold text-slate-900">Project not found</h3>
+    <div class="text-center py-24 bg-white dark:bg-[#151715] rounded-2xl border border-dashed border-stone-300 dark:border-[#252825]">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-stone-400 mb-2">No Match</p>
+        <h3 class="text-lg font-bold text-[#141413] dark:text-white mb-2">No projects match your filter</h3>
+        <a href="{{ route('projects') }}" class="inline-block mt-3 text-xs font-mono uppercase tracking-wider text-lime-700 dark:text-lime-400 hover:underline">
+            Reset filters →
+        </a>
     </div>
     @endif
 </main>

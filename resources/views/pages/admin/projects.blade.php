@@ -1,15 +1,32 @@
 <x-admin.admin-layout>
-    <div class="space-y-8" x-data="{}">
-        <div class="flex justify-between items-center">
+    <div class="space-y-6" x-data="{}">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-                <h2 class="text-3xl font-black text-slate-900 tracking-tight">Project Showcase</h2>
-                <p class="text-slate-500 text-sm">Manage and showcase your best work.</p>
+                <h2 class="text-3xl font-extrabold text-[#141413] tracking-tight">Project Showcase</h2>
+                <p class="text-stone-500 text-sm">Manage, hide/show, and showcase your best work.</p>
             </div>
             <button @click="$dispatch('open-modal', { name: 'add-project' })"
-                class="px-6 py-3 bg-lime-400 rounded-2xl text-sm font-black text-slate-900 hover:bg-lime-500 transition-all shadow-lg shadow-lime-200">
-                Add New Project +
+                class="px-5 py-3 bg-lime-400 rounded-xl text-sm font-bold text-[#141413] hover:bg-lime-300 transition-colors cursor-pointer shrink-0">
+                + Add New Project
             </button>
         </div>
+
+        @if(session('success'))
+        <div class="p-4 bg-lime-50 text-lime-800 rounded-xl font-semibold text-sm border border-lime-200">
+            {{ session('success') }}
+        </div>
+        @endif
+
+        @if($errors->any())
+        <div class="p-4 bg-rose-50 text-rose-700 rounded-xl text-sm border border-rose-200 space-y-1">
+            <p class="font-bold">Periksa kembali input kamu:</p>
+            <ul class="list-disc list-inside text-xs">
+                @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+        @endif
 
         <div class="grid grid-cols-1 gap-4">
             @foreach($projects as $project)

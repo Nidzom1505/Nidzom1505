@@ -1,22 +1,59 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
 @theme {
-    --font-sans:
-        "Instrument Sans", ui-sans-serif, system-ui, sans-serif,
-        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-        "Noto Color Emoji";
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-paper: #FAFAF7;
+    --color-paper-subtle: #F3F2EC;
+    --color-ink: #141413;
+    --color-ink-muted: #57534E;
+    --color-obsidian: #0D0E0D;
+    --color-obsidian-surface: #151715;
+    --color-obsidian-border: #252825;
 }
 
-@keyframes nav-stick {
-    to {
-        background-color: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(12px);
-        box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-        border-color: rgba(255, 255, 255, 0.2);
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
+
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+    }
+
+    .dark body {
+        background-color: var(--color-obsidian);
+        color: #F4F4F0;
+    }
+
+    ::selection {
+        background-color: #BEF264;
+        color: #141413;
+    }
+}
+
+.bg-subtle-grid {
+    background-size: 40px 40px;
+    background-image:
+        linear-gradient(to right, rgba(20, 20, 19, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 19, 0.04) 1px, transparent 1px);
+}
+
+.dark .bg-subtle-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }

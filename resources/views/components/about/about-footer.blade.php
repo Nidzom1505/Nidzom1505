@@ -1,20 +1,24 @@
-<section class="bg-slate-900 rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
-    <div class="relative z-10 space-y-8">
-        <h2 class="text-4xl md:text-6xl font-black text-white tracking-tighter">
-            Let's build something <br> <span class="text-lime-400 italic">extraordinary.</span>
-        </h2>
-        <div class="flex flex-wrap justify-center gap-4">
-            <a href="mailto:muhammadnidzomimtiyaz@gmail.com" class="px-10 py-5 bg-lime-400 text-slate-900 font-black rounded-2xl hover:scale-105 transition-transform">
-                Start a Project
+<section class="rounded-2xl bg-[#141413] dark:bg-[#151715] border border-stone-800 dark:border-[#252825] p-10 md:p-16">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div class="space-y-4 max-w-2xl">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-lime-400 font-medium">
+                Start a Conversation
+            </p>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-[-0.03em] leading-[1.08]">
+                Have a project in mind? Let's build it <span class="font-serif italic font-normal text-lime-400">together.</span>
+            </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="mailto:muhammadnidzomimtiyaz@gmail.com"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-lime-400 text-[#141413] text-sm font-bold hover:bg-lime-300 transition-colors">
+                <span>Start a Project</span>
+                <span>↗</span>
             </a>
-            <a href="https://github.com/Nidzom1505" class="px-10 py-5 bg-slate-800 text-white font-black rounded-2xl hover:bg-slate-700 transition-all">
-                Check My GitHub
+            <a href="https://github.com/Nidzom1505" target="_blank" rel="noopener"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 text-white border border-white/15 text-sm font-semibold hover:bg-white/15 transition-colors">
+                <span>GitHub</span>
             </a>
         </div>
-    </div>
-
-    <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
-        <div class="absolute top-10 left-10 w-32 h-32 border-4 border-lime-400 rounded-full"></div>
-        <div class="absolute bottom-10 right-10 w-64 h-64 border-2 border-slate-700 rounded-full"></div>
     </div>
 </section>

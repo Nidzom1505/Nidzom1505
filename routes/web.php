@@ -32,6 +32,7 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/projects', [ProjectAdminController::class, 'index'])->name('project.edit');
     Route::post('/projects', [ProjectAdminController::class, 'store'])->name('project.store');
     Route::put('/projects/{project}', [ProjectAdminController::class, 'update'])->name('project.update');
+    Route::patch('/projects/{project}/toggle-visibility', [ProjectAdminController::class, 'toggleVisibility'])->name('project.toggleVisibility');
     Route::delete('/projects/{project}', [ProjectAdminController::class, 'destroy'])->name('project.destroy');
 
     Route::get('/skills', [SkillsController::class, 'index'])->name('skill.edit');
@@ -42,5 +43,6 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/experiences', [ExperiencesController::class, 'index'])->name('experience.edit');
     Route::post('/experiences', [ExperiencesController::class, 'store'])->name('experience.store');
     Route::put('/experiences/{experience}', [ExperiencesController::class, 'update'])->name('experience.update');
+    Route::patch('/experiences/{experience}/move/{direction}', [ExperiencesController::class, 'move'])->name('experience.move');
     Route::delete('/experiences/{experience}', [ExperiencesController::class, 'destroy'])->name('experience.destroy');
 });

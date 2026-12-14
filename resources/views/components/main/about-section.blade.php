@@ -1,73 +1,90 @@
 @props(['tahun', 'total_project'])
 
-<section id="about" class="snap-start min-h-screen flex items-center justify-center px-6 bg-white">
-    <div class="max-w-5xl w-full grid md:grid-cols-2 gap-20 items-center">
-        <picture class="relative">
-            <div class="aspect-square rounded-[3rem] bg-slate-100 overflow-hidden rotate-3 shadow-xl transition-transform hover:rotate-0 duration-500">
-                <source srcset="/assets/3.avif" media="(max-width: 640px)">
-                <source srcset="/assets/3.avif">
-                <img src="/assets/3.avif" alt="Nidzom Imtiyaz" class="w-full h-full object-cover">
+<section id="about" class="py-24 md:py-32 border-b border-stone-200/80 dark:border-[#252825] bg-white dark:bg-[#111211] transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+            {{-- Portrait column --}}
+            <div class="lg:col-span-5">
+                <figure class="space-y-3">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-stone-100 dark:bg-[#191B19] border border-stone-200/80 dark:border-[#252825]">
+                        <picture>
+                            <source srcset="/assets/3.avif" media="(max-width: 640px)">
+                            <source srcset="/assets/3.avif">
+                            <img src="/assets/3.avif" alt="Muhammad Nidzom Imtiyaz"
+                                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]">
+                        </picture>
+                    </div>
+                    <figcaption class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-stone-400 dark:text-stone-500">
+                        <span>FIG. 01 — Nidzom Imtiyaz</span>
+                        <span>Surabaya, ID</span>
+                    </figcaption>
+                </figure>
             </div>
-            <div class="absolute -bottom-4 -left-4 w-24 h-24 bg-lime-200 rounded-full -z-10 blur-2xl opacity-40"></div>
-        </picture>
 
-        <div>
-            <span class="text-lime-600 font-bold uppercase tracking-widest text-[10px] mb-2 block">A Little Bit About Me</span>
-            <h2 class="text-4xl font-black text-slate-900 mb-6 tracking-tight">I'm Nidzom Imtiyaz.</h2>
+            {{-- Editorial narrative column --}}
+            <div class="lg:col-span-7 flex flex-col justify-between space-y-8 lg:pt-2">
+                <div class="space-y-5">
+                    <div class="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-lime-700 dark:text-lime-400 font-medium">
+                        <span>01 / About</span>
+                        <span class="h-px w-10 bg-lime-600/40 dark:bg-lime-400/40"></span>
+                    </div>
 
-            <p class="text-slate-500 text-lg leading-relaxed mb-6">
-                I am currently an <span class="text-slate-900 font-medium">Information Systems student</span> based in Indonesia. I spend most of my days exploring the intersection of business logic and software development.
-            </p>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-[-0.03em] leading-[1.1] text-[#141413] dark:text-[#F4F4F0]">
+                        Bridging business logic and <span class="font-serif italic font-normal text-lime-700 dark:text-lime-400">software craft.</span>
+                    </h2>
 
-            <p class="text-slate-500 text-lg leading-relaxed mb-8">
-                For me, technology is about more than just code—it's about creating tools that empower people. I’m always eager to learn, experiment, and collaborate on projects that challenge my perspective.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                <div class="group p-5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-lime-200 transition-all duration-300">
-                    <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-400 mb-2">Years of Experience</p>
-                    <div class="flex items-baseline gap-1">
-                        <p class="text-2xl font-black text-slate-900">{{ $tahun }}</p>
-                        <span class="text-lime-500 font-bold">+</span>
+                    <div class="space-y-4 text-stone-600 dark:text-stone-400 text-base md:text-lg leading-relaxed">
+                        <p>
+                            I'm <strong class="font-semibold text-[#141413] dark:text-stone-100">Muhammad Nidzom Imtiyaz</strong>, an Information Systems student based in Surabaya, Indonesia. I focus on turning complex operational workflows into clear, dependable web applications.
+                        </p>
+                        <p>
+                            Beyond writing code, I care deeply about maintainability, data clarity, and building tools that feel effortless for the people who rely on them every day.
+                        </p>
                     </div>
                 </div>
 
-                <div class="group p-5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-lime-200 transition-all duration-300">
-                    <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-400 mb-2">Projects Completed</p>
-                    <p class="text-2xl font-black text-slate-900">{{ $total_project }}</p>
-                </div>
+                {{-- Clean hairline-divided metrics row --}}
+                <div class="grid grid-cols-3 gap-6 py-6 border-y border-stone-200/80 dark:border-[#252825]">
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500 mb-1.5">Years Building</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141413] dark:text-white">
+                            {{ $tahun }}<span class="text-lime-600 dark:text-lime-400">+</span>
+                            <span class="text-xs font-medium text-stone-400 ml-0.5">yrs</span>
+                        </p>
+                    </div>
 
-                <div class="group p-5 bg-white rounded-2xl border border-slate-100 shadow-sm hover:border-lime-200 transition-all duration-300">
-                    <p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-400 mb-2">Based In</p>
-                    <div class="flex items-center gap-2">
-                        <p class="text-lg font-bold text-slate-900">Surabaya, ID</p>
-                        <span class="flex h-2 w-2 rounded-full bg-lime-500 animate-pulse"></span>
+                    <div class="border-l border-stone-200/80 dark:border-[#252825] pl-6">
+                        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500 mb-1.5">Shipped</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#141413] dark:text-white">
+                            {{ $total_project }}
+                            <span class="text-xs font-medium text-stone-400 ml-0.5">works</span>
+                        </p>
+                    </div>
+
+                    <div class="border-l border-stone-200/80 dark:border-[#252825] pl-6">
+                        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500 mb-1.5">Location</p>
+                        <p class="text-base sm:text-lg font-bold tracking-tight text-[#141413] dark:text-white mt-1">Surabaya, ID</p>
                     </div>
                 </div>
-            </div>
 
-            <div class="flex items-center mb-5">
-                <a href="{{route('about')}}" class="group flex items-center gap-3 text-slate-600 hover:text-lime-600 transition-all duration-300 font-bold text-sm">
-                    <span class="relative">
-                        Learn more about me
-                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-lime-400 group-hover:w-full transition-all duration-300"></span>
-                    </span>
-                    <div class="p-2 bg-slate-50 group-hover:bg-lime-50 rounded-full group-hover:translate-x-2 transition-all duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                {{-- Actions --}}
+                <div class="flex flex-wrap items-center gap-6">
+                    <a href="{{ route('about') }}"
+                        class="group inline-flex items-center gap-2.5 text-sm font-semibold text-[#141413] dark:text-white hover:text-lime-700 dark:hover:text-lime-400 transition-colors">
+                        <span class="underline decoration-stone-300 dark:decoration-stone-600 underline-offset-4 group-hover:decoration-lime-600 dark:group-hover:decoration-lime-400 transition-colors">
+                            Read full biography &amp; experience
+                        </span>
+                        <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                         </svg>
-                    </div>
-                </a>
-            </div>
+                    </a>
 
-            <a href="#contact" class="inline-flex items-center gap-3 font-bold text-slate-900 group mt-5">
-                <span class="bg-slate-900 text-white p-2 rounded-full group-hover:bg-lime-500 transition-colors">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                </span>
-                Say Hello!
-            </a>
+                    <a href="#contact"
+                        class="text-sm font-medium text-stone-500 dark:text-stone-400 hover:text-[#141413] dark:hover:text-white transition-colors">
+                        Get in touch →
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </section>

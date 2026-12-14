@@ -2,25 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Services\DashboardService;
 use App\Models\Experience;
 use App\Models\Profile;
 use App\Models\Project;
 use App\Models\Skill;
-use Illuminate\Http\Request;
+use App\Support\PortfolioCache;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Cache;
 
 class AboutController extends Controller
 {
-    public function index(DashboardService $dashboardService)
+    public function index()
     {
-        $data = $dashboardService->getDashboardData();
+        $cached = Cache::remember(PortfolioCache::ABOUT, PortfolioCache::TTL, function () {
+            $stats = Project::visible()
+                ->selectRaw('MIN(tahun) as tahun_terlama, COUNT(*) as total_project')
+                ->first();
 
-        $profile = Profile::first();
-        $tahun = $data['pengalaman'];
-        $total_project = $data['total_project'];
-        $tech_stack = Skill::orderBy('order', 'asc')->get()->groupBy('category');
-        $experiences = Experience::orderBy('urutan', 'asc')->get();
+            $tahunTerlama = $stats->tahun_terlama;
+            $tahunSekarang = (int) date('Y');
+
+            return [
+                'profile'       => Profile::first(),
+                'tahun'         => $tahunTerlama ? ($tahunSekarang - $tahunTerlama) : 0,
+                'total_project' => (int) ($stats->total_project ?? 0),
+                'tech_stack'    => Skill::orderBy('order', 'asc')->get()->groupBy('category'),
+                'experiences'   => Experience::orderBy('urutan', 'asc')->orderBy('id', 'desc')->get(),
+            ];
+        });
 
         $expertises = [
             [
@@ -41,13 +50,13 @@ class AboutController extends Controller
             ],
         ];
 
-        return view('pages.aboutPages', compact(
-            'profile',
-            'experiences',
-            'total_project',
-            'tech_stack',
-            'tahun',
-            'expertises'
-        ));
+        return view('pages.aboutPages', [
+            'profile'       => $cached['profile'],
+            'experiences'   => $cached['experiences'],
+            'total_project' => $cached['total_project'],
+            'tech_stack'    => $cached['tech_stack'],
+            'tahun'         => $cached['tahun'],
+            'expertises'    => $expertises,
+        ]);
     }
 }

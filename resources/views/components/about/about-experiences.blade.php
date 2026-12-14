@@ -1,30 +1,41 @@
 @props(['pengalaman'])
 
-<section class="space-y-16">
-    <div class="text-center max-w-2xl mx-auto">
-        <h2 class="text-4xl font-black text-slate-900 mb-4">Professional Journey</h2>
-        <div class="h-1 w-20 bg-lime-400 mx-auto"></div>
+<section class="space-y-10 pb-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-lime-700 dark:text-lime-400 font-medium">03 / Timeline</p>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#141413] dark:text-[#F4F4F0]">
+                Professional <span class="font-serif italic font-normal text-lime-700 dark:text-lime-400">Journey.</span>
+            </h2>
+        </div>
+        <p class="font-mono text-xs text-stone-400 uppercase tracking-widest">
+            {{ count($pengalaman) }} {{ Str::plural('Entry', count($pengalaman)) }}
+        </p>
     </div>
 
-    <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 before:to-transparent">
-
+    <div class="divide-y divide-stone-200/80 dark:divide-[#252825] border-y border-stone-200/80 dark:border-[#252825]">
         @foreach($pengalaman as $exp)
-        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-            <div class="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-slate-200 text-slate-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 transition-colors group-hover:bg-lime-400 group-hover:text-slate-900 z-10">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M10 2a8 8 0 100 16 8 8 0 000-16zm1 11H9v-2h2v2zm0-4H9V5h2v4z"></path>
-                </svg>
+        <div class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+            <div class="md:col-span-3">
+                <span class="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-lime-700 dark:text-lime-400">
+                    {{ $exp->period }}
+                </span>
             </div>
-            <div class="w-[calc(100%-4rem)] md:w-[45%] p-6 bg-white rounded-[2rem] border border-slate-100 shadow-sm group-hover:shadow-xl transition-all">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-sm font-black text-lime-600 uppercase">{{ $exp->period }}</span>
+
+            <div class="md:col-span-9 space-y-2">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                    <h3 class="text-lg sm:text-xl font-bold text-[#141413] dark:text-[#F4F4F0]">
+                        {{ $exp->posisi }}
+                    </h3>
+                    <span class="text-sm font-medium text-stone-500 dark:text-stone-400">
+                        {{ $exp->instansi }}
+                    </span>
                 </div>
-                <h4 class="text-xl font-bold text-slate-900">{{ $exp->posisi }}</h4>
-                <p class="text-sm font-medium text-slate-400 mb-3">{{ $exp->instansi }}</p>
-                <p class="text-slate-500 text-sm leading-relaxed">{{ $exp->deskripsi_tugas }}</p>
+                <p class="text-sm sm:text-base text-stone-600 dark:text-stone-400 leading-relaxed max-w-2xl">
+                    {{ $exp->deskripsi_tugas }}
+                </p>
             </div>
         </div>
         @endforeach
-
     </div>
 </section>

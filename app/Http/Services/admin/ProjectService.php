@@ -18,6 +18,34 @@ class ProjectService
     {
         $token = env('BLOB_READ_WRITE_TOKEN');
         $data['slug'] = Str::slug($data['nama_project']);
+        $data['status'] = $data['status'] ?? 'Completed';
+
+        // Sanitize key_features: remove empty rows and re-index
+        $features = collect($data['key_features'] ?? [])
+            ->map(fn ($item) => trim((string) $item))
+            ->filter(fn ($item) => $item !== '')
+            ->values()
+            ->all();
+        $data['key_features'] = count($features) > 0 ? $features : null;
+
+        // Sanitize team_members: keep only rows with a non-empty name
+        $members = collect($data['team_members'] ?? [])
+            ->map(function ($member) {
+                return [
+                    'name' => trim((string) ($member['name'] ?? '')),
+                    'role' => trim((string) ($member['role'] ?? '')),
+                    'link' => trim((string) ($member['link'] ?? '')),
+                ];
+            })
+            ->filter(fn ($member) => $member['name'] !== '')
+            ->values()
+            ->all();
+        $data['team_members'] = count($members) > 0 ? $members : null;
+
+        // Ensure tech_stack clears if all checkboxes unchecked
+        if (!array_key_exists('tech_stack', $data)) {
+            $data['tech_stack'] = [];
+        }
 
         if (isset($data['image']) && $data['image'] instanceof \Illuminate\Http\UploadedFile) {
             if ($project && $project->image) {

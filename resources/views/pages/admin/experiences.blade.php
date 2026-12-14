@@ -3,10 +3,10 @@
         <div class="flex justify-between items-center">
             <div>
                 <h2 class="text-3xl font-black text-slate-900 tracking-tight">Work Experiences</h2>
-                <p class="text-slate-500 text-sm">Manage your professional journey shown on your profile.</p>
+                <p class="text-slate-500 text-sm">Pengalaman baru otomatis masuk urutan paling atas. Gunakan tombol ↑ / ↓ untuk mengatur urutan.</p>
             </div>
             <button @click="$dispatch('open-modal', { name: 'add-experience' })"
-                class="px-6 py-3 bg-lime-400 rounded-2xl text-sm font-black text-slate-900 hover:bg-lime-500 transition-all shadow-lg shadow-lime-200">
+                class="px-6 py-3 bg-lime-400 rounded-2xl text-sm font-black text-slate-900 hover:bg-lime-500 transition-all shadow-lg shadow-lime-200 cursor-pointer">
                 New Experience +
             </button>
         </div>
@@ -17,9 +17,13 @@
         </div>
         @endif
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-3">
             @foreach($experiences as $exp)
-            <x-admin.experience.experience-item :experience="$exp" />
+            <x-admin.experience.experience-item
+                :experience="$exp"
+                :index="$loop->iteration"
+                :isFirst="$loop->first"
+                :isLast="$loop->last" />
 
             <x-admin.modal name="edit-experience-{{ $exp->id }}" title="Edit Experience">
                 <x-admin.experience.form

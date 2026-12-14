@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Services\Admin\ProfileService;
 use App\Models\Profile;
+use App\Support\PortfolioCache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -39,6 +40,7 @@ class ProfileAdminController extends Controller
         ]);
 
         $this->profileService->updateProfile($profile, $validated);
+        PortfolioCache::clear();
 
         return back()->with('success', 'Profile updated successfully!');
     }
